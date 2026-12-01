@@ -2,6 +2,7 @@ services:
   - type: web
     name: iqm-store
     runtime: static
+    buildCommand: echo "sitio estatico, sin build"
     staticPublishPath: ./public
     headers:
       - path: /*
