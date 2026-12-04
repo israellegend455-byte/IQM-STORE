@@ -14,3 +14,8 @@ Catálogo estático (HTML + fotos). Sin build: Render publica la carpeta `public
 - **Preguntas frecuentes:** sección `id="faq"`. Revisa que lo de envíos y tiempos corresponda a cómo trabaja el negocio.
 - **Lo nuevo:** los 5 productos del mosaico se eligen en la lista `['p81', 'p64', ...]` dentro del script.
 - **Bienvenida:** solo sale la primera vez. Para volver a verla agrega `/#intro` a la dirección.
+
+## Extras de esta versión
+- **Vista previa al compartir (WhatsApp, etc.):** en `mkdeploy.py` / el `<head>` de `public/index.html` las etiquetas `og:` apuntan a `https://iqm-store.onrender.com`. Cambia esa dirección por la real de tu sitio en Render (busca `iqm-store.onrender.com` en `public/index.html`).
+- **Fotos en WebP:** pesan casi la mitad. Si agregas fotos nuevas, conviértelas a `.webp` con el mismo nombre (`p154.webp`) y cambia `.jpg` por `.webp` en el código.
+- **App instalable:** `manifest.webmanifest` + íconos; `favicon.svg` y `404.html` incluidos.
