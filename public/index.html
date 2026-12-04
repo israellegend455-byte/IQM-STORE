@@ -414,6 +414,7 @@
   .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 22px 6px; }
   .brands { display: flex; gap: 8px; flex: 1 1 320px; min-width: 0; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .brands::-webkit-scrollbar { display: none; }
+  @media (min-width: 720px) { .tools { justify-content: flex-start; } .brands { flex: 1 1 100%; flex-wrap: wrap; overflow: visible; } .tools { padding-bottom: 14px; } .sort:first-of-type { margin-left: 0; } }
   .chip { flex: none; min-height: 34px; padding: 0 14px; background: transparent; border: 1px solid var(--line2); color: var(--soft); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
   .chip:hover { border-color: var(--sand-deep); }
   .chip[aria-pressed="true"] { background: var(--sand); border-color: var(--sand); color: var(--sand-ink); }
