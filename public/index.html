@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="IQM Store: perfumes, electrónica, calzado, gorras, pulseras y playeras de fútbol. Arma tu pedido y mándalo por WhatsApp.">
-<title>IQM Store</title>
+<meta name="description" content="IQM Store: perfumes para él y para ella, electrónica, calzado, gorras, pulseras y playeras de fútbol. Arma tu pedido y mándalo por WhatsApp.">
+<title>IQM Store · Perfumes, calzado, gorras y más</title>
+<link rel="canonical" href="https://iqm-store.onrender.com/">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -19,6 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"IQM Store","url":"https://iqm-store.onrender.com/","image":"https://iqm-store.onrender.com/og.jpg","telephone":"+528119070327","description":"Perfumes, electrónica, calzado, gorras, pulseras y playeras de fútbol. Pedidos por WhatsApp.","sameAs":["https://www.instagram.com/isaac_quintanilla_morales"]}</script>
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -489,6 +491,14 @@
   .rel-i b { display: block; padding: 10px 10px 2px; font-size: .78rem; font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-height: 3.1em; }
   .rel-i span { display: block; padding: 0 10px 12px; color: var(--sand); font-size: .9rem; font-variant-numeric: tabular-nums; }
 
+  .about { padding-block: 64px; border-top: 1px solid var(--line); background: var(--bg2); }
+  .about-grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); margin-top: 22px; align-items: start; }
+  @media (min-width: 860px) { .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
+  .about p { margin: 0; color: var(--soft); max-width: 56ch; }
+  .about ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .about li { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); }
+  .about li b { display: block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+  .about li span { color: var(--muted); font-size: .86rem; }
   .faq { padding-block: 64px; border-top: 1px solid var(--line); }
   .faq-list { display: grid; gap: 10px; max-width: 820px; margin-top: 26px; }
   .faq details { background: var(--surface); border: 1px solid var(--line); }
@@ -632,6 +642,20 @@
   </div>
 </section>
 
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <h2 class="h-ital">Quiénes somos</h2>
+    <div class="about-grid">
+      <p>IQM Store es un catálogo en línea de perfumes, electrónica, calzado, gorras, pulseras y playeras de fútbol. Aquí armas tu pedido y lo mandas directo a nuestro WhatsApp.</p>
+      <ul>
+        <li><b>Atención directa</b><span>Resolvemos dudas de tallas, disponibilidad y entrega antes de que pagues.</span></li>
+        <li><b>Pedidos con anticipación</b><span>Los productos se piden por encargo; al confirmar tu pago te damos la fecha estimada.</span></li>
+        <li id="horario" hidden><b>Horario de atención</b><span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="wrap">
     <h2 class="h-ital">Preguntas frecuentes</h2>
@@ -673,6 +697,7 @@
         <ul>
           <li>WhatsApp: <a href="https://wa.me/528119070327" target="_blank" rel="noopener noreferrer">(81) 1907-0327</a></li>
           <li>Instagram: <a href="https://www.instagram.com/isaac_quintanilla_morales" target="_blank" rel="noopener noreferrer">isaac_quintanilla_morales</a></li>
+          <li><a href="#nosotros">Quiénes somos</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
         </ul>
       </div>
@@ -875,6 +900,12 @@
   Object.freeze(P);
 
   // ---- Configuración editable ----
+  var GC = '';        // contador de visitas: pon aquí tu código de GoatCounter (ej. 'iqmstore'); vacío = sin contador
+  var HORARIO = '';   // opcional: ej. 'Lun a Sáb, 10:00 a 20:00'; si queda vacío no se muestra
+  var baseTitle = document.title;
+  setTimeout(function () { var h = document.getElementById('horario'); if (h && HORARIO) { h.querySelector('span').textContent = HORARIO; h.hidden = false; } }, 0);
+  function track(path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (e) {} }
+  if (GC) { var gs = document.createElement('script'); gs.async = true; gs.src = 'https://gc.zgo.at/count.js'; gs.setAttribute('data-goatcounter', 'https://' + GC + '.goatcounter.com/count'); document.head.appendChild(gs); }
   var SIZES = {   // tallas que se ofrecen (borra una categoría de aquí para no pedir talla en ella)
     calz: ['25', '26', '26.5', '27', '27.5', '28', '29'],
     futbol: ['S', 'M', 'L', 'XL', 'XXL']
@@ -1185,7 +1216,7 @@
     else if (t.dataset.pdpClose !== undefined) closePDP();
     else if (t.dataset.pdpCat) { var pc = t.dataset.pdpCat; closePDP(); setTimeout(function () { var tb = document.querySelector('.tab[data-cat="' + pc + '"]'); if (tb) tb.click(); }, 60); }
     else if (t.dataset.pdpFaq !== undefined) { closePDP(); setTimeout(function () { var f = $('#faq'); if (f) f.scrollIntoView({ behavior: 'smooth' }); }, 80); }
-    else if (t.id === 'pdp-wa') { if (!pdpWAok()) { e.preventDefault(); var sb = $('#pdp .sizes'); if (sb) { sb.classList.remove('need'); void sb.offsetWidth; sb.classList.add('need'); } } }
+    else if (t.id === 'pdp-wa') { if (pdpWAok()) track('whatsapp-producto/' + pdpId, 'WhatsApp: ' + (BY[pdpId] || {}).name); if (!pdpWAok()) { e.preventDefault(); var sb = $('#pdp .sizes'); if (sb) { sb.classList.remove('need'); void sb.offsetWidth; sb.classList.add('need'); } } }
     else if (t.id === 'send') sendOrder(t, e);
     else if (t.dataset.inc) change(t.dataset.inc, 1);
     else if (t.dataset.dec) change(t.dataset.dec, -1);
@@ -1507,11 +1538,11 @@
     pdpId = id; renderPDP(p);
     var el = $('#pdp'); el.hidden = false; el.scrollTop = 0; document.body.style.overflow = 'hidden';
     el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
-    document.title = p.name + ' · IQM Store';
+    document.title = p.name + ' · IQM Store'; track('producto/' + id, p.name);
   }
   function hidePDP() {
     if (!pdpId) return;
-    pdpId = ''; $('#pdp').hidden = true; document.title = 'IQM Store';
+    pdpId = ''; $('#pdp').hidden = true; document.title = baseTitle;
     if ($('#sheet').hidden) document.body.style.overflow = '';
     if (pdpOpener && pdpOpener.focus) { try { pdpOpener.focus({ preventScroll: true }); } catch (e) {} }
   }
