@@ -621,7 +621,7 @@
   <div class="tools" id="tools">
     <div class="brands" id="brands" role="group" aria-label="Filtrar por marca"></div>
     <label class="sort"><span>Ordenar</span>
-      <select id="sort"><option value="def">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
+      <select id="sort"><option value="def">Destacados</option><option value="new">Más nuevos</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
     </label>
     <label class="sort sort2"><span>Precio</span>
       <select id="pricef"><option value="0">Todos</option><option value="650">Hasta $650</option><option value="700">Hasta $700</option><option value="800">Hasta $800</option><option value="-800">Más de $800</option></select>
@@ -1042,6 +1042,7 @@
     var out = list.filter(function (p) { return !brand || norm(p.name).indexOf(norm(brand)) !== -1; });
     if (priceF) out = out.filter(function (p) { return priceF > 0 ? p.price <= priceF : p.price > -priceF; });
     var dir = sortMode === 'asc' ? 1 : sortMode === 'desc' ? -1 : 0;
+    if (sortMode === 'new') out = out.slice().sort(function (a, b) { return (a.sold - b.sold) || (parseInt(b.id.slice(1), 10) - parseInt(a.id.slice(1), 10)); });
     if (dir) out = out.slice().sort(function (a, b) { return (a.sold - b.sold) || (a.price - b.price) * dir; });
     return out;
   }
@@ -1053,13 +1054,31 @@
     box.innerHTML = '<button type="button" class="chip" data-brand="" aria-pressed="' + (!brand) + '">Todas</button>' +
       chips.map(function (b) { return '<button type="button" class="chip" data-brand="' + esc(b) + '" aria-pressed="' + (brand === b) + '">' + esc(b) + '</button>'; }).join('');
   }
+  function near(a, b, max) {   // distancia de edición (con letras intercambiadas) <= max
+    var n = a.length, m = b.length, d = [], i, j;
+    for (i = 0; i <= n; i++) { d[i] = [i]; }
+    for (j = 1; j <= m; j++) d[0][j] = j;
+    for (i = 1; i <= n; i++) for (j = 1; j <= m; j++) {
+      var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[n][m] <= max;
+  }
   function renderCatalog() {
     var html = '';
     if (query) {  // búsqueda: ignora la categoría y busca en todo el catálogo
       var terms = query.split(' ');
       var hits = P.filter(function (p) {
         var hay = norm(p.name + ' ' + p.notes + ' ' + (p.tag || '') + ' ' + catName(p.cat));
-        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        var words = null;
+        return terms.every(function (t) {
+          if (hay.indexOf(t) !== -1) return true;
+          if (t.length < 4) return false;
+          if (!words) words = hay.split(/[^a-z0-9]+/);   // tolera errores de dedo: 1 letra en palabras cortas, 2 en largas
+          var max = t.length >= 7 ? 2 : 1;
+          return words.some(function (w) { return Math.abs(w.length - t.length) <= max && near(w, t, max); });
+        });
       });
       paintBrands(hits);
       var shown = arrange(hits);
